@@ -1,4 +1,3 @@
-# Docker Mounts
 
 There are 3 ways to add additional storage to Docker containers:
 1) bind mounts
