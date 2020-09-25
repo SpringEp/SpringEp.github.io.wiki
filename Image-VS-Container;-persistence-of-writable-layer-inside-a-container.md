@@ -1,4 +1,8 @@
-A container represents a running image. It has an additional layer at top of the image called the **writable layer**.
+A container represents a running image. It has an additional layer at top of the image called the **writable layer**.  
+
+![Docker container - writable layer](https://docs.docker.com/storage/storagedriver/images/container-layers.jpg)
+
+
 During the runtime of the container, all changes such as adding, modifying, or deleting files, will be stored in that writable layer. 
 When the container is stopped, the writable layer will be preserved, and by restarting the container, it can access the same writable layer as it did before. The same goes for exiting the container. 
 
@@ -6,8 +10,7 @@ When the container is stopped, the writable layer will be preserved, and by rest
 
 `docker run -it --name test4 alpine:latest /bin/sh`  
 
-We started a test container interactively
-Next, inside the container, we run `mkdir -p /home/spring/test/` and `touch /home/spring/test/file.txt`, just to create some new directories and files inside the container's filesystem.  
+We started a test container interactively. Next, inside the container, we ran `mkdir -p /home/spring/test/` and `touch /home/spring/test/file.txt`, just to create some new directories and files inside the container's filesystem.  
 
 Next, we'll exit the container and when we run `docker ps -a` we can observe the state of the test4 container:  
     
