@@ -2,6 +2,8 @@ A container represents a running image. It has an additional layer at top of the
 During the runtime of the container, all changes such as adding, modifying, or deleting files, will be stored in that writable layer. 
 When the container is stopped, the writable layer will be preserved, and by restarting the container, it can access the same writable layer as it did before. The same goes for exiting the container. 
 
+#### Restore the container's content after exiting it
+
 `docker run -it --name test4 alpine:latest /bin/sh`  
 
 We started a test container interactively
@@ -17,7 +19,7 @@ We start this container again by running `docker start -i test4`. Inside the con
 This shows that the writable layer of the container persists even after the container exits and starts again.  
 
 ***
-#### Make Docker automatically remove the writable layer  
+#### Make Docker automatically clean up the container  
 
 But, we can make Docker to automatically clean up the container after it exits, by using the `--rm` directive.  
 
