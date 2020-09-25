@@ -19,4 +19,7 @@ This shows that the writable layer of the container persists even after the cont
 ***
 #### Make Docker automatically remove the writable layer  
 
-But, we can make Docker to automatically clean up the container after it exits, by using the `--rm` directive. 
+But, we can make Docker to automatically clean up the container after it exits, by using the `--rm` directive.  
+
+`docker run --rm -it --name rm-test4 alpine:latest /bin/sh`  
+This container will get deleted as soon as we exit from it. And we can't start it again because its filesystem got removed completely.
